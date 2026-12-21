@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Arial Narrow Custom';
+  src: url('/fonts/ArialNarrow.woff2') format('woff2'),
+       url('/fonts/ArialNarrow.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arial Narrow Custom';
+  src: url('/fonts/ArialNarrow-Bold.woff2') format('woff2'),
+       url('/fonts/ArialNarrow-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arial Narrow Custom';
+  src: url('/fonts/ArialNarrow-Italic.woff2') format('woff2'),
+       url('/fonts/ArialNarrow-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+	font-family: 'Roslindale Cyrillic';
+	src: url('/fonts/RoslindaleCyrillicText-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Roslindale Cyrillic';
+	src: url('/fonts/RoslindaleCyrillicText-Italic.ttf') format('truetype');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Roslindale Cyrillic';
+	src: url('/fonts/RoslindaleCyrillicText-Medium.ttf') format('truetype');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Roslindale Cyrillic';
+	src: url('/fonts/RoslindaleCyrillicText-MediumItalic.ttf') format('truetype');
+	font-weight: 500;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Roslindale Cyrillic';
+	src: url('/fonts/RoslindaleCyrillicText-SemiBold.ttf') format('truetype');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Roslindale Cyrillic';
+	src: url('/fonts/RoslindaleCyrillicText-SemiBoldItalic.ttf') format('truetype');
+	font-weight: 600;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Roslindale Cyrillic';
+	src: url('/fonts/RoslindaleCyrillicText-Bold.ttf') format('truetype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Roslindale Cyrillic';
+	src: url('/fonts/RoslindaleCyrillicText-BoldItalic.ttf') format('truetype');
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+.font-roslindale {
+	font-family: 'Roslindale Cyrillic', Georgia, 'Times New Roman', serif;
+}
+
+:root {
+  --font-narrow: 'Arial Narrow Custom', 'Arial Narrow', 'Liberation Sans Narrow', 'Roboto Condensed', sans-serif;
+
+  /* Красная тема (по умолчанию) */
+  --bg-page: #420607;
+  --bg-overlay: rgba(66, 6, 7, 0.72);
+  --coat-opacity: 0.28;
+  --card-bg: rgba(108, 12, 13, 0.2); /* #6C0C0D с прозрачностью 20% */
+  --card-blur: 6px;
+  --card-border: rgba(255, 215, 215, 0.14);
+  --surface-control: rgba(34, 4, 5, 0.58);
+  --surface-control-hover: rgba(58, 7, 9, 0.78);
+  --text-main: #f7f1f1;
+  --text-muted: rgba(247, 241, 241, 0.72);
+  --accent: #e04848;
+  --modal-bg: #2b0607;
+  --modal-card: rgba(72, 10, 12, 0.85);
+}
+
+/* Черная тема (готова к активации, по умолчанию используется красная) */
+[data-theme="black"] {
+  --bg-page: #0a0a0b;
+  --bg-overlay: rgba(10, 10, 11, 0.78);
+  --coat-opacity: 0.35;
+  --card-bg: rgba(24, 24, 27, 0.55);
+  --card-blur: 200px;
+  --card-border: rgba(255, 255, 255, 0.12);
+  --surface-control: rgba(20, 20, 23, 0.8);
+  --surface-control-hover: rgba(36, 36, 42, 0.95);
+  --text-main: #f4f4f5;
+  --text-muted: rgba(244, 244, 245, 0.68);
+  --accent: #d97706;
+  --modal-bg: #111114;
+  --modal-card: rgba(28, 28, 32, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: var(--font-narrow);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-narrow);
+  -webkit-font-smoothing: antialiased;
+}
+
+.matrix-glass-panel {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  border: 1px solid var(--card-border);
+}
+
+.persona-avatar {
+	filter: blur(0.4px) contrast(0.95) saturate(0.92);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  background: rgba(22, 22, 22, 1);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
