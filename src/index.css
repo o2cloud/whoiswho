@@ -2,8 +2,8 @@
 
 @font-face {
   font-family: 'Arial Narrow Custom';
-  src: url('/fonts/ArialNarrow.woff2') format('woff2'),
-       url('/fonts/ArialNarrow.ttf') format('truetype');
+  src: url('./assets/fonts/ArialNarrow.woff2') format('woff2'),
+       url('./assets/fonts/ArialNarrow.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -11,8 +11,8 @@
 
 @font-face {
   font-family: 'Arial Narrow Custom';
-  src: url('/fonts/ArialNarrow-Bold.woff2') format('woff2'),
-       url('/fonts/ArialNarrow-Bold.ttf') format('truetype');
+  src: url('./assets/fonts/ArialNarrow-Bold.woff2') format('woff2'),
+       url('./assets/fonts/ArialNarrow-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -20,8 +20,8 @@
 
 @font-face {
   font-family: 'Arial Narrow Custom';
-  src: url('/fonts/ArialNarrow-Italic.woff2') format('woff2'),
-       url('/fonts/ArialNarrow-Italic.ttf') format('truetype');
+  src: url('./assets/fonts/ArialNarrow-Italic.woff2') format('woff2'),
+       url('./assets/fonts/ArialNarrow-Italic.ttf') format('truetype');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -29,7 +29,7 @@
 
 @font-face {
 	font-family: 'Roslindale Cyrillic';
-	src: url('/fonts/RoslindaleCyrillicText-Regular.ttf') format('truetype');
+	src: url('./assets/fonts/RoslindaleCyrillicText-Regular.ttf') format('truetype');
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
@@ -37,7 +37,7 @@
 
 @font-face {
 	font-family: 'Roslindale Cyrillic';
-	src: url('/fonts/RoslindaleCyrillicText-Italic.ttf') format('truetype');
+	src: url('./assets/fonts/RoslindaleCyrillicText-Italic.ttf') format('truetype');
 	font-weight: 400;
 	font-style: italic;
 	font-display: swap;
@@ -45,7 +45,7 @@
 
 @font-face {
 	font-family: 'Roslindale Cyrillic';
-	src: url('/fonts/RoslindaleCyrillicText-Medium.ttf') format('truetype');
+	src: url('./assets/fonts/RoslindaleCyrillicText-Medium.ttf') format('truetype');
 	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
@@ -53,7 +53,7 @@
 
 @font-face {
 	font-family: 'Roslindale Cyrillic';
-	src: url('/fonts/RoslindaleCyrillicText-MediumItalic.ttf') format('truetype');
+	src: url('./assets/fonts/RoslindaleCyrillicText-MediumItalic.ttf') format('truetype');
 	font-weight: 500;
 	font-style: italic;
 	font-display: swap;
@@ -61,7 +61,7 @@
 
 @font-face {
 	font-family: 'Roslindale Cyrillic';
-	src: url('/fonts/RoslindaleCyrillicText-SemiBold.ttf') format('truetype');
+	src: url('./assets/fonts/RoslindaleCyrillicText-SemiBold.ttf') format('truetype');
 	font-weight: 600;
 	font-style: normal;
 	font-display: swap;
@@ -69,7 +69,7 @@
 
 @font-face {
 	font-family: 'Roslindale Cyrillic';
-	src: url('/fonts/RoslindaleCyrillicText-SemiBoldItalic.ttf') format('truetype');
+	src: url('./assets/fonts/RoslindaleCyrillicText-SemiBoldItalic.ttf') format('truetype');
 	font-weight: 600;
 	font-style: italic;
 	font-display: swap;
@@ -77,7 +77,7 @@
 
 @font-face {
 	font-family: 'Roslindale Cyrillic';
-	src: url('/fonts/RoslindaleCyrillicText-Bold.ttf') format('truetype');
+	src: url('./assets/fonts/RoslindaleCyrillicText-Bold.ttf') format('truetype');
 	font-weight: 700;
 	font-style: normal;
 	font-display: swap;
@@ -85,7 +85,7 @@
 
 @font-face {
 	font-family: 'Roslindale Cyrillic';
-	src: url('/fonts/RoslindaleCyrillicText-BoldItalic.ttf') format('truetype');
+	src: url('./assets/fonts/RoslindaleCyrillicText-BoldItalic.ttf') format('truetype');
 	font-weight: 700;
 	font-style: italic;
 	font-display: swap;

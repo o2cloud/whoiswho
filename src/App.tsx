@@ -22,8 +22,8 @@ export function App() {
 
 	const coatOfArmsSrc =
 		theme === 'red'
-			? '/images/coat-of-arms-ru-v2.png'
-			: '/images/coat-of-arms-ru-black.png'
+			? `${import.meta.env.BASE_URL}images/coat-of-arms-ru-v2.png`
+			: `${import.meta.env.BASE_URL}/images/coat-of-arms-ru-black.png`
 
 	return (
 		<div
