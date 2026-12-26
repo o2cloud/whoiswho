@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { ExternalLink, Globe, User, X } from 'lucide-react'
+import { Globe, User, X } from 'lucide-react'
 import { formatPersonaName } from '../utils/persona'
 import type { Lang, Persona } from '../types/matrix'
 

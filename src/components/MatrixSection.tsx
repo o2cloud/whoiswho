@@ -173,7 +173,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 	const [showPhotoDots, setShowPhotoDots] = useState<boolean>(false)
 	const [loadedAvatars, setLoadedAvatars] = useState<Record<string, boolean>>({})
 
-	const [scopeAnimKey, setScopeAnimKey] = useState(0)
+	const [scopeAnimKey] = useState(0)
 
 	const [brokenAvatarIds, setBrokenAvatarIds] = useState<
 		Record<string, boolean>
