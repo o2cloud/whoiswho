@@ -1,5 +1,8 @@
 import type { CategoryId, Persona, ScopeMode } from '../types/matrix'
 
+const asset = (path: string) =>
+	`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
+
 export const CATEGORY_COLORS: Record<CategoryId, string> = {
 	officials: '#e05252',
 	politicians: '#f59e0b',
@@ -67,7 +70,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Государственный консерватизм',
 			en: 'State Conservatism',
 		},
-		avatar: '/images/avatars/putin.jpg',
+		avatar: asset('/images/avatars/putin.jpg'),
 		about: {
 			ru: 'Многолетний глава российского государства с бэкграундом в органах внешней разведки и петербургской администрации 1990-х годов. За более чем два десятилетия у власти выстроил модель суперпрезидентской вертикали, где ключевые решения в сфере безопасности, внешней политики, кадровой политики и крупных инфраструктурных проектов концентрируются в Кремле. В экономической сфере сохранял базовые рыночные институты, частную собственность, налоговую систему и бюджетную осторожность, но последовательно усиливал роль государства, госкорпораций, оборонных заказов и импортозамещения в стратегических отраслях.',
 			en: 'Long-serving Russian head of state with intelligence and 1990s St. Petersburg administrative roots. Over more than two decades in power, he shaped a super-presidential vertical concentrating security, foreign policy, appointments, and major projects in the Kremlin. Economically, he preserved core market institutions, private property, and fiscal caution while expanding state corporations, defense procurement, and import substitution.',
@@ -105,7 +108,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Административный технократизм',
 			en: 'Administrative Technocracy',
 		},
-		avatar: '/images/avatars/mishustin.jpg',
+		avatar: asset('/images/avatars/mishustin.jpg'),
 		about: {
 			ru: 'Государственный управленец и экономист, получивший широкую известность во время руководства Федеральной налоговой службой (2010–2020) за масштабную цифровизацию налогового администрирования, онлайн-касс и госуслуг. На посту председателя правительства фокусируется на оперативном управлении экономикой, координации министерств, импортозамещении, промышленной кооперации, точечной поддержке отдельных секторов бизнеса и внедрении цифровых платформ в госсекторе.',
 			en: 'Public manager and economist widely recognized during his tenure leading the Federal Tax Service (2010–2020) for large-scale digitalization of tax administration, fiscal reporting, and public services. As Prime Minister, he focuses on day-to-day economic management, ministerial coordination, import substitution, industrial cooperation, targeted business support, and digital governance.',
@@ -137,7 +140,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['russia'],
 		categories: ['officials'],
 		ideologyTag: { ru: 'Монетарный технократизм', en: 'Monetary Technocracy' },
-		avatar: '/images/avatars/nabiullina.jpg',
+		avatar: asset('/images/avatars/nabiullina.jpg'),
 		about: {
 			ru: 'Экономист и государственный деятель, возглавляющая Банк России с 2013 года (ранее — министр экономического развития РФ). В своей публичной позиции последовательно защищает независимость монетарной логики от популистских решений, удерживает режим таргетирования инфляции, использует ключевую ставку и валютный контроль для сдерживания ценового давления и выступает против административного регулирования цен и льготных перекосов, искажающих рынок.',
 			en: 'Economist and public official leading the Bank of Russia since 2013 (formerly Minister of Economic Development). She consistently defends monetary discipline against short-term populism, maintains inflation targeting, uses policy interest rates and macroprudential tools to curb inflation, and pushes back against administrative price controls and market-distorting subsidies.',
@@ -169,7 +172,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Левый консерватизм / этатизм',
 			en: 'Left Conservatism / Statism',
 		},
-		avatar: '/images/avatars/zyuganov.jpg',
+		avatar: asset('/images/avatars/zyuganov.jpg'),
 		about: {
 			ru: 'Бессменный лидер КПРФ с момента создания партии в 1993 году и многолетний депутат Государственной думы. В своих программных заявлениях и выступлениях опирается на советское наследие, государственно-патриотическую риторику, усиление социальной поддержки, прогрессивное налогообложение, госрегулирование цен на базовые товары, расширение государственного сектора и стратегическое планирование в экономике.',
 			en: 'Long-time leader of the Communist Party of the Russian Federation since its founding in 1993 and veteran State Duma lawmaker. His platform draws on Soviet heritage and state-patriotic themes, advocating stronger social guarantees, progressive taxation, price controls on essentials, a broader state sector, and indicative planning.',
@@ -201,7 +204,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Умеренный лоялист-технократ',
 			en: 'Moderate Loyalist Technocrat',
 		},
-		avatar: '/images/avatars/myachin.jpg',
+		avatar: asset('/images/avatars/myachin.jpg'),
 		about: {
 			ru: 'Кандидат экономических наук, преподаватель и автор популярного образовательного проекта «Простая экономика», имеющий за плечами службу в системе МВД и опыт работы в ведомственном вузе. В своих видео и лекциях разбирает макроэкономику, инфляцию, бюджет, курс валют, банковские ставки, долговую нагрузку и личные финансы через рыночную логику и расчёты, сохраняя спокойный экспертный тон и работая в правовом поле России.',
 			en: 'Economist, educator, and creator of the "Simple Economics" channel with prior service in law enforcement and departmental academia. He breaks down macroeconomics, inflation, budgets, exchange rates, interest rates, debt loads, and personal finance through market logic and quantitative analysis inside Russia.',
@@ -239,7 +242,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Демократический реформизм',
 			en: 'Democratic Reformism',
 		},
-		avatar: '/images/avatars/shtefanov.jpg',
+		avatar: asset('/images/avatars/shtefanov.jpg'),
 		isForeignAgent: true,
 		foreignAgentNote: {
 			ru: 'Внесён Минюстом РФ в реестр физических лиц — «иностранных агентов» (август 2023 года).',
@@ -280,7 +283,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['russia'],
 		categories: ['politicians', 'opp_ru'],
 		ideologyTag: { ru: 'Классический либерализм', en: 'Classical Liberalism' },
-		avatar: '/images/avatars/nadezhdin.jpg',
+		avatar: asset('/images/avatars/nadezhdin.jpg'),
 		about: {
 			ru: 'Политик, участник разработки законодательства и избирательных норм 1990-х годов, бывший депутат Госдумы (1999–2003) и публичный спикер, получивший новую волну известности во время сбора подписей на президентскую кампанию 2024 года. Выступает за развитие рыночной экономики и предпринимательства, парламентскую демократию, сменяемость власти, европейскую интеграцию и мирное урегулирование конфликтов.',
 			en: 'Politician involved in 1990s lawmaking, former State Duma member (1999–2003), and public speaker who gained renewed prominence during the 2024 presidential signature drive. Advocates market enterprise, parliamentary democracy, rotation of power, institutional openness, and peaceful conflict resolution.',
@@ -313,7 +316,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['russia'],
 		categories: ['politicians', 'opp_ru'],
 		ideologyTag: { ru: 'Социальный либерализм', en: 'Social Liberalism' },
-		avatar: '/images/avatars/yavlinsky.jpg',
+		avatar: asset('/images/avatars/yavlinsky.jpg'),
 		about: {
 			ru: 'Экономист и политик, один из разработчиков программы перехода к рынку «500 дней» (1990), экс-депутат Госдумы и основатель партии «Яблоко». На протяжении десятилетий отстаивает правовое государство, независимую судебную систему, неприкосновенность частной собственности, политическую конкуренцию, антимилитаристскую линию и защиту социальных прав граждан.',
 			en: 'Economist and politician, co-author of the "500 Days" transition plan (1990), former State Duma MP, and founder of Yabloko. For decades he has championed the rule of law, judicial independence, private property rights, political competition, anti-militarism, and social protections.',
@@ -348,7 +351,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Социал-демократия / либерализм',
 			en: 'Social Democracy / Liberalism',
 		},
-		avatar: '/images/avatars/katz.jpg',
+		avatar: asset('/images/avatars/katz.jpg'),
 		isForeignAgent: true,
 		about: {
 			ru: 'Экс-муниципальный депутат московского района Щукино, сооснователь проектов «Городские проекты» и «Фонд сохранения культурного наследия», автор крупного политического YouTube-канала и Telegram-сообщества. Выступает за парламентскую республику, сменяемость власти, местное самоуправление, права человека и европейскую смешанную экономику с развитым общественным транспортом и городской средой.',
@@ -389,7 +392,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Институциональный либерализм',
 			en: 'Institutional Liberalism',
 		},
-		avatar: '/images/avatars/guriev.jpg',
+		avatar: asset('/images/avatars/guriev.jpg'),
 		isForeignAgent: true,
 		about: {
 			ru: 'Известный экономист, бывший ректор Российской экономической школы (2004–2013) и главный экономист ЕБРР, профессор Sciences Po. Исследует политическую экономию, информационные автократии, коррупцию и роль институтов в развитии стран; в публичных выступлениях подчёркивает, что долгосрочный экономический рост требует конкуренции, верховенства права, открытых границ и подотчётности власти.',
@@ -432,7 +435,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Либеральный консерватизм / рынок',
 			en: 'Liberal Conservatism / Market',
 		},
-		avatar: '/images/avatars/khodorkovsky.jpg',
+		avatar: asset('/images/avatars/khodorkovsky.jpg'),
 		isForeignAgent: true,
 		about: {
 			ru: 'Российский предприниматель и общественный деятель, бывший глава нефтяной компании ЮКОС, проведший более десяти лет в местах лишения свободы в РФ. Выступает за парламентскую модель правления, децентрализацию и подлинный федерализм, независимое правосудие, рыночную экономику, снижение регуляторного давления и защиту частной собственности.',
@@ -472,7 +475,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['russia'],
 		categories: ['opp_exile', 'opinion_leaders'],
 		ideologyTag: { ru: 'Либертарианство', en: 'Libertarianism' },
-		avatar: '/images/avatars/svetov.jpg',
+		avatar: asset('/images/avatars/svetov.jpg'),
 		isForeignAgent: true,
 		about: {
 			ru: 'Политический обозреватель и публицист, придерживающийся либертарианских взглядов и один из заметных популяризаторов этой рамки в русскоязычном сегменте. Выступает за кардинальное сокращение государственного вмешательства в экономику и частную жизнь, отмену избыточных лицензий и налоговых барьеров, защиту частной собственности, децентрализацию и широкую свободу слова.',
@@ -515,7 +518,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Умеренный либеральный прагматизм',
 			en: 'Moderate Liberal Pragmatism',
 		},
-		avatar: '/images/avatars/sobchak.jpg',
+		avatar: asset('/images/avatars/sobchak.jpg'),
 		about: {
 			ru: 'Журналист, медиаменеджер и участница президентских выборов 2018 года. В своих медиапроектах, расследованиях и длинных интервью сочетает рыночно-либеральные взгляды на бизнес, конкуренцию, культуру и личные свободы с прагматичным подходом к работе в российском медийном пространстве и диалогу с представителями разных лагерей.',
 			en: 'Journalist, media manager, and 2018 presidential candidate. In her media projects and interviews, she blends market-liberal views on business, competition, culture, and personal freedoms with a pragmatic approach to operating in Russia and engaging diverse sides.',
@@ -553,7 +556,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Жесткий авторитарный традиционализм',
 			en: 'Hardline Authoritarian Traditionalism',
 		},
-		avatar: '/images/avatars/kadyrov.jpg',
+		avatar: asset('${import.meta.env.BASE_URL}/images/avatars/kadyrov.jpg'),
 		about: {
 			ru: 'Руководитель Чеченской Республики (с 2007 года). В публичной линии делает ставку на жёсткую административную и силовую дисциплину, единоначалие, консервативно-религиозные нормы, приоритет безопасности, коллективную ответственность и безусловную лояльность федеральному центру.',
 			en: 'Head of the Chechen Republic (since 2007). His public stance emphasizes strict administrative and security discipline, centralized command, conservative-religious norms, security priority, and firm alignment with the federal center.',
@@ -588,7 +591,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Антикоррупционный популизм / демократия',
 			en: 'Anti-Corruption Populism / Democracy',
 		},
-		avatar: '/images/avatars/navalny.jpg',
+		avatar: asset('/images/avatars/navalny.jpg'),
 		legalNotices: [
 			{
 				ru: 'Структуры ФБК и штабы признаны экстремистскими организациями; включён в перечень причастных к экстремистской деятельности и терроризму.',
@@ -626,7 +629,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['russia'],
 		categories: ['historical'],
 		ideologyTag: { ru: 'Правый либерализм', en: 'Right Liberalism' },
-		avatar: '/images/avatars/nemtsov.jpg',
+		avatar: asset('/images/avatars/nemtsov.jpg'),
 		about: {
 			ru: 'Первый губернатор Нижегородской области, вице-премьер правительства РФ (отвечал за топливно-энергетический комплекс и социальный блок), сопредседатель партии РПР-ПАРНАС и один из лидеров либеральной оппозиции. Выступал за развитие рыночной экономики и конкуренции, сокращение госмонополий, бюджетный федерализм, свободу прессы и сменяемость власти.',
 			en: 'First governor of Nizhny Novgorod Oblast, Deputy Prime Minister of Russia, co-chair of RPR-PARNAS, and a leading figure of liberal opposition. Advocated market competition, curbing state monopolies, fiscal federalism, press freedom, and rotation of power.',
@@ -655,7 +658,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['russia'],
 		categories: ['historical'],
 		ideologyTag: { ru: 'Национал-популизм', en: 'National Populism' },
-		avatar: '/images/avatars/zhirinovsky.jpg',
+		avatar: asset('/images/avatars/zhirinovsky.jpg'),
 		about: {
 			ru: 'Яркий российский политик, основатель и бессменный руководитель ЛДПР с 1991 года. Сочетал резкую популистскую и имперско-государственническую риторику, требование сильной централизованной власти, жёсткого порядка и монополии государства на ряд ресурсов с поддержкой мелкого предпринимательства, снижения части налогов и ситуативных рыночных инициатив.',
 			en: 'Prominent Russian politician and leader of LDPR since 1991. Combined sharp populist and imperial-statist rhetoric, calls for strong centralized authority and strict order, with support for small business, selected tax cuts, and situational market proposals.',
@@ -684,7 +687,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['russia'],
 		categories: ['historical'],
 		ideologyTag: { ru: 'Рыночный либерализм', en: 'Market Liberalism' },
-		avatar: '/images/avatars/gaidar.jpg',
+		avatar: asset('/images/avatars/gaidar.jpg'),
 		about: {
 			ru: 'Экономист и государственный деятель, возглавлявший экономический блок реформ в правительстве России в начале 1990-х годов. Выступал за отказ от административного распределения и плановых цен, преодоление товарного дефицита, макроэкономическую стабилизацию, развитие частного сектора, открытость торговли и интеграцию в мировую экономику.',
 			en: 'Economist and statesman who led Russia’s early-1990s economic reforms. Advocated ending administrative allocation and controlled prices, resolving shortages, macroeconomic stabilization, private sector growth, and integration into the global economy.',
@@ -716,7 +719,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['russia'],
 		categories: ['historical'],
 		ideologyTag: { ru: 'Государственный прагматизм', en: 'State Pragmatism' },
-		avatar: '/images/avatars/primakov.jpg',
+		avatar: asset('/images/avatars/primakov.jpg'),
 		about: {
 			ru: 'Дипломат, востоковед, руководитель внешней разведки, министр иностранных дел и председатель правительства РФ в 1998–1999 годах (период стабилизации после дефолта). Сторонник многополярного мира, укрепления государственных институтов, поддержки реального сектора и взвешенного сочетания государственного регулирования с рыночными механизмами.',
 			en: 'Diplomat, Orientalist, intelligence chief, foreign minister, and Prime Minister of Russia in 1998–1999 during post-crisis stabilization. Advocated a multipolar world, stronger state institutions, support for industry, and a balanced mix of state regulation and market mechanisms.',
@@ -745,7 +748,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['russia'],
 		categories: ['opinion_leaders'],
 		ideologyTag: { ru: 'Фискальный консерватизм', en: 'Fiscal Conservatism' },
-		avatar: '/images/avatars/kudrin.jpg',
+		avatar: asset('/images/avatars/kudrin.jpg'),
 		about: {
 			ru: 'Экономист и государственный деятель, занимавший пост министра финансов РФ в 2000–2011 годах и возглавлявший Счётную палату (2018–2022). Известен приверженностью бюджетной дисциплине, формированию суверенных резервных фондов, низкой инфляции, снижению непроизводительных трат, реформе госуправления и поддержке конкурентной рыночной среды.',
 			en: 'Economist and public official who served as Russian Finance Minister (2000–2011) and headed the Accounts Chamber (2018–2022). Known for fiscal discipline, sovereign reserve accumulation, low inflation, curbing unproductive spending, public-sector reform, and a competitive market environment.',
@@ -782,7 +785,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Правый популизм / протекционизм',
 			en: 'Right Populism / Protectionism',
 		},
-		avatar: '/images/avatars/world/trump.jpg',
+		avatar: asset('/images/avatars/world/trump.jpg'),
 		about: {
 			ru: 'Американский политик и предприниматель, занимающий пост президента США во второй срок. Его курс сочетает снижение внутренних налогов и дерегуляцию бизнеса с жесткой тарифной и протекционистской политикой во внешней торговле, ужесточением миграционного контроля и популистской апелляцией к «национальным интересам».',
 			en: 'American politician and businessman serving a second term as U.S. President. His platform pairs domestic tax cuts and business deregulation with strict trade tariffs and protectionism, tighter immigration enforcement, and populist appeals to national interest.',
@@ -814,7 +817,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Государственный капитализм / партийный контроль',
 			en: 'State Capitalism / Party Control',
 		},
-		avatar: '/images/avatars/world/xi_jinping.jpg',
+		avatar: asset('/images/avatars/world/xi_jinping.jpg'),
 		about: {
 			ru: 'Руководитель Китайской Народной Республики и Коммунистической партии Китая. Укрепил централизацию партийно-государственного управления, усилил надзор за крупными технологическими и финансовыми компаниями, сделал ставку на стратегические отрасли и технологическую самодостаточность при сохранении рыночной торговли и частного производства.',
 			en: 'Leader of the People’s Republic of China and the Chinese Communist Party. He consolidated centralized party-state authority, tightened oversight over major tech and financial firms, and prioritized strategic sectors and technological self-reliance alongside market trade and private enterprise.',
@@ -849,7 +852,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['world'],
 		categories: ['world_leaders', 'politicians'],
 		ideologyTag: { ru: 'Лейбористский центризм', en: 'Labour Centrism' },
-		avatar: '/images/avatars/world/starmer.jpg',
+		avatar: asset('/images/avatars/world/starmer.jpg'),
 		about: {
 			ru: 'Британский политик и государственный деятель, бывший глава Королевской прокурорской службы и лидер Лейбористской партии. На посту премьер-министра продвигает центристско-лейбористскую программу: стабильность государственных финансов, укрепление публичных сервисов, инвестиции в инфраструктуру и чистую энергетику при опоре на парламентские институты.',
 			en: 'British politician, former Director of Public Prosecutions, and Labour Party leader. As Prime Minister, he advances a centrist-Labour agenda focused on fiscal stability, public services, infrastructure and clean energy investment, and parliamentary governance.',
@@ -881,7 +884,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['world'],
 		categories: ['world_leaders', 'politicians'],
 		ideologyTag: { ru: 'Центризм / либерализм', en: 'Centrism / Liberalism' },
-		avatar: '/images/avatars/world/macron.jpg',
+		avatar: asset('/images/avatars/world/macron.jpg'),
 		about: {
 			ru: 'Президент Франции, бывший министр экономики и финансов. Выступает за модернизацию экономики, гибкость трудового рынка, привлечение инвестиций, укрепление европейских институтов и стратегической автономии Европы при сохранении ключевых элементов французской социальной модели.',
 			en: 'President of France and former economy and finance minister. Advocates economic modernization, labor-market flexibility, investment attraction, stronger European institutions, and European strategic autonomy alongside core elements of France’s social model.',
@@ -916,7 +919,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Национал-консерватизм / про-бизнес',
 			en: 'National Conservatism / Pro-Business',
 		},
-		avatar: '/images/avatars/world/modi.jpg',
+		avatar: asset('/images/avatars/world/modi.jpg'),
 		about: {
 			ru: 'Премьер-министр Индии и лидер «Бхаратия джаната парти». Сочетает культурный и религиозно-национальный консерватизм с масштабным развитием транспортной и цифровой инфраструктуры, упрощением ряда бизнес-процедур, стимулированием локального производства и активной многовекторной внешней политикой.',
 			en: 'Prime Minister of India and leader of the Bharatiya Janata Party. Combines cultural and national conservatism with large-scale transport and digital infrastructure expansion, business-process streamlining, domestic manufacturing incentives, and multi-aligned diplomacy.',
@@ -951,7 +954,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Анархо-капитализм / либертарианство',
 			en: 'Anarcho-Capitalism / Libertarianism',
 		},
-		avatar: '/images/avatars/world/milei.jpg',
+		avatar: asset('/images/avatars/world/milei.jpg'),
 		about: {
 			ru: 'Экономист и президент Аргентины, получивший мировую известность жесткой антиэтатистской программой. Выступает за ликвидацию бюджетного дефицита через резкое сокращение государственных расходов и числа министерств, приватизацию госактивов, дерегуляцию рынков и расширение экономической свободы.',
 			en: 'Economist and President of Argentina known internationally for a sharp anti-statist agenda. Advocates eliminating fiscal deficits through steep spending and ministry cuts, privatizing state assets, deregulating markets, and expanding economic freedom.',
@@ -986,7 +989,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Демократический социализм',
 			en: 'Democratic Socialism',
 		},
-		avatar: '/images/avatars/world/bernie.jpg',
+		avatar: asset('/images/avatars/world/bernie.jpg'),
 		about: {
 			ru: 'Независимый сенатор США от Вермонта и двукратный участник президентских праймериз от Демократической партии. Выступает за всеобщее государственное медицинское страхование, бесплатное высшее образование, повышение налогов на корпорации и сверхвысокие доходы, усиление профсоюзов и защиту гражданских прав.',
 			en: 'Independent U.S. Senator from Vermont and two-time presidential primary contender. Advocates universal public healthcare, tuition-free public higher education, higher taxes on corporations and top incomes, stronger labor unions, and civil rights protections.',
@@ -1027,7 +1030,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Техно-либертарианство / популизм',
 			en: 'Techno-Libertarianism / Populism',
 		},
-		avatar: '/images/avatars/world/musk.jpg',
+		avatar: asset('/images/avatars/world/musk.jpg'),
 		about: {
 			ru: 'Предприниматель и один из самых заметных участников глобальных общественно-политических дискуссий. Выступает за дерегуляцию, сокращение бюрократии и госрасходов, рыночную конкуренцию, технологический прогресс и расширение свободы слова на платформах, активно комментируя политику, миграцию и культуру.',
 			en: 'Entrepreneur and a prominent voice in global political debate. Advocates deregulation, cutting bureaucracy and government spending, market competition, technological drive, and broader speech on digital platforms while actively commenting on politics, immigration, and culture.',
@@ -1062,7 +1065,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Либертарный социализм / анархо-синдикализм',
 			en: 'Libertarian Socialism / Anarcho-Syndicalism',
 		},
-		avatar: '/images/avatars/world/chomsky.jpg',
+		avatar: asset('/images/avatars/world/chomsky.jpg'),
 		about: {
 			ru: 'Лингвист, философ и один из наиболее цитируемых левых публицистов мира. На протяжении десятилетий критикует корпоративный капитализм, империализм и военные интервенции великих держав, концентрацию медиавласти и выступает за гражданские свободы, права человека и рабочее самоуправление.',
 			en: 'Linguist, philosopher, and one of the world’s most cited left publicists. Over decades he has criticized corporate capitalism, great-power interventions, and media concentration while advocating civil liberties, human rights, and worker self-management.',
@@ -1100,7 +1103,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Национал-консерватизм / «нелиберальная демократия»',
 			en: 'National Conservatism / Illiberalism',
 		},
-		avatar: '/images/avatars/world/orban.jpg',
+		avatar: asset('/images/avatars/world/orban.jpg'),
 		about: {
 			ru: 'Премьер-министр Венгрии и лидер партии «Фидес». Продвигает концепцию «нелиберального государства», христианско-семейный консерватизм, жесткую миграционную политику, защиту национального суверенитета в спорах с институтами ЕС и активное государственное регулирование отдельных отраслей.',
 			en: 'Prime Minister of Hungary and Fidesz leader. Promotes an "illiberal state" concept, Christian and family conservatism, strict migration controls, national sovereignty disputes with EU institutions, and active state intervention in selected economic sectors.',
@@ -1135,7 +1138,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Национал-популизм / социальный протекционизм',
 			en: 'National Populism / Social Protectionism',
 		},
-		avatar: '/images/avatars/world/le_pen.jpg',
+		avatar: asset('/images/avatars/world/le_pen.jpg'),
 		about: {
 			ru: 'Один из ведущих политиков Франции и лидер парламентской фракции «Национального объединения». Выступает за ужесточение миграционной политики, приоритет национального суверенитета и идентичности, экономический протекционизм и сохранение социальной поддержки для граждан.',
 			en: 'Prominent French politician and National Rally parliamentary leader. Advocates stricter immigration controls, national sovereignty and identity, economic protectionism, and preserving social support for citizens.',
@@ -1170,7 +1173,7 @@ export const PERSONAS: Persona[] = [
 		scopes: ['world'],
 		categories: ['world_leaders', 'politicians'],
 		ideologyTag: { ru: 'Правый консерватизм', en: 'Right Conservatism' },
-		avatar: '/images/avatars/world/meloni.jpg',
+		avatar: asset('/images/avatars/world/meloni.jpg'),
 		about: {
 			ru: 'Премьер-министр Италии и лидер партии «Братья Италии». Сочетает социальный и семейный консерватизм, жесткую риторику в сфере миграции и национальной идентичности с фискальной осмотрительностью, поддержкой бизнеса и тесной координацией с ЕС и западными союзами.',
 			en: 'Prime Minister of Italy and leader of Brothers of Italy. Combines social and family conservatism, firm migration and identity themes with fiscal caution, business support, and close alignment with the EU and Western alliances.',
@@ -1205,7 +1208,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Левый популизм / социал-демократия',
 			en: 'Left Populism / Social Democracy',
 		},
-		avatar: '/images/avatars/world/lula.jpg',
+		avatar: asset('/images/avatars/world/lula.jpg'),
 		about: {
 			ru: 'Президент Бразилии и бывший профсоюзный лидер, возглавляющий страну на третьем президентском сроке. Делает ставку на масштабные государственные социальные программы, борьбу с бедностью, активную роль государственных банков и институтов развития, а также многовекторную внешнюю политику.',
 			en: 'President of Brazil and former labor union leader serving a third presidential term. Emphasizes large-scale state social programs, poverty reduction, active public banks and development institutions, and multi-aligned foreign policy.',
@@ -1243,7 +1246,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Авторитарный техно-популизм',
 			en: 'Authoritarian Techno-Populism',
 		},
-		avatar: '/images/avatars/world/bukele.jpg',
+		avatar: asset('/images/avatars/world/bukele.jpg'),
 		about: {
 			ru: 'Президент Сальвадора, получивший широкую известность за счет жесткой кампании по борьбе с уличными бандами и длительного режима чрезвычайного положения, позволившего резко снизить уровень преступности. Сочетает концентрацию власти в руках исполнительной ветви с продвижением инвестиций, туризма и цифровых инициатив.',
 			en: 'President of El Salvador widely known for a tough crackdown on gangs under extended states of exception that sharply reduced violent crime. Combines executive power concentration with pushes for investment, tourism, and digital initiatives.',
@@ -1281,7 +1284,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Консервативный популизм / сильный центр',
 			en: 'Conservative Populism / Strong Executive',
 		},
-		avatar: '/images/avatars/world/erdogan.jpg',
+		avatar: asset('/images/avatars/world/erdogan.jpg'),
 		about: {
 			ru: 'Президент Турции, ранее возглавлявший правительство страны и мэрию Стамбула. Сочетает социально-консервативную и исламско-консервативную риторику, сильную президентскую власть и активную роль государства в крупных инфраструктурных и оборонных проектах с рыночно-экспортной моделью экономики.',
 			en: 'President of Turkey and former Prime Minister and Mayor of Istanbul. Pairs social and religious conservatism, strong presidential authority, and state-backed infrastructure and defense projects with a market- and export-driven economy.',
@@ -1319,7 +1322,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Христианско-демократический центризм',
 			en: 'Christian Democratic Centrism',
 		},
-		avatar: '/images/avatars/world/merkel.jpg',
+		avatar: asset('/images/avatars/world/merkel.jpg'),
 		about: {
 			ru: 'Федеральный канцлер Германии с 2005 по 2021 год, лидер ХДС. Воплощала прагматичный центризм, бюджетную дисциплину, опору на социальное рыночное хозяйство, многостороннюю дипломатию и европейские институты, часто принимая компромиссные решения по мере развития кризисов.',
 			en: 'Chancellor of Germany from 2005 to 2021 and former CDU leader. Embodied pragmatic centrism, fiscal discipline, the social market economy, multilateral diplomacy, and European institutions, often favoring incremental consensus during crises.',
@@ -1354,7 +1357,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Классический либерализм / австрийская школа',
 			en: 'Classical Liberalism / Austrian School',
 		},
-		avatar: '/images/avatars/world/hayek.jpg',
+		avatar: asset('/images/avatars/world/hayek.jpg'),
 		about: {
 			ru: 'Один из ключевых мыслителей классического либерализма и австрийской экономической школы XX века, лауреат Нобелевской премии по экономике. Доказывал, что рыночные цены эффективно передают рассеянную информацию, а централизованное планирование подрывает и экономическую эффективность, и личную свободу.',
 			en: 'A foundational thinker of 20th-century classical liberalism and the Austrian school of economics, and Nobel laureate. Argued that market prices transmit dispersed information efficiently while central planning undermines both economic efficiency and individual liberty.',
@@ -1386,7 +1389,7 @@ export const PERSONAS: Persona[] = [
 			ru: 'Кейнсианство / либеральный реформизм',
 			en: 'Keynesianism / Liberal Reformism',
 		},
-		avatar: '/images/avatars/world/keynes.jpg',
+		avatar: asset('/images/avatars/world/keynes.jpg'),
 		about: {
 			ru: 'Выдающийся британский экономист XX века, заложивший основы современной макроэкономики. Обосновывал необходимость активной бюджетной и монетарной политики государства для сглаживания спадов и безработицы при сохранении рыночного предпринимательства и либеральных свобод.',
 			en: 'Landmark 20th-century British economist who helped shape modern macroeconomics. Argued for active fiscal and monetary state policies to cushion recessions and unemployment while preserving market enterprise and liberal freedoms.',

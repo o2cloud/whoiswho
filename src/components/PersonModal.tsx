@@ -142,7 +142,7 @@ export const PersonModal: React.FC<PersonModalProps> = ({
 								className='inline-flex items-center gap-2 rounded-lg border border-sky-400/35 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-200 hover:bg-sky-500/25 transition'
 							>
 								<img
-									src='/icons/telegram.svg'
+									src={`${import.meta.env.BASE_URL}icons/telegram.svg`}
 									alt=''
 									aria-hidden='true'
 									className='h-3.5 w-3.5 shrink-0'
@@ -158,7 +158,7 @@ export const PersonModal: React.FC<PersonModalProps> = ({
 								className='inline-flex items-center gap-2 rounded-lg border border-rose-400/35 bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-200 hover:bg-rose-500/25 transition'
 							>
 								<img
-									src='/icons/youtube.svg'
+									src={`${import.meta.env.BASE_URL}icons/youtube.svg`}
 									alt=''
 									aria-hidden='true'
 									className='h-3.5 w-3.5 shrink-0'
