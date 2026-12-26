@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 
 import { formatPersonaName } from '../utils/persona'
 
@@ -29,11 +29,11 @@ interface SubZoneItem {
 	fill: string
 }
 
-// Адаптированная подзонная разметка под наши оси:
+// адаптированная подзонная разметка под наши оси:
 // X: -10 (госрегулирование) .. +10 (свободный рынок)
 // Y: -10 (авторитаризм) .. +10 (политические свободы)
 const FULL_SUBZONES: SubZoneItem[] = [
-	// Верх-лево (Y > 0, X < 0): демократические свободы + госрегулирование/социалка
+	// верх-лево (Y > 0, X < 0): демократические свободы + госрегулирование/социалка
 	{
 		id: 'socdem',
 		xMin: -6,
@@ -66,7 +66,7 @@ const FULL_SUBZONES: SubZoneItem[] = [
 		fill: '#7dd3fc',
 	},
 
-	// Верх-право (Y > 0, X > 0): политические свободы + рынок
+	// верх-право (Y > 0, X > 0): политические свободы + рынок
 	{
 		id: 'libdem',
 		xMin: 0,
@@ -97,7 +97,7 @@ const FULL_SUBZONES: SubZoneItem[] = [
 		fill: '#16a34a',
 	},
 
-	// Низ-лево (Y < 0, X < 0): авторитаризм + госрегулирование
+	// низ-лево (Y < 0, X < 0): авторитаризм + госрегулирование
 	{
 		id: 'state_statism',
 		xMin: -6,
@@ -128,7 +128,7 @@ const FULL_SUBZONES: SubZoneItem[] = [
 		fill: '#f87171',
 	},
 
-	// Низ-право (Y < 0, X > 0): авторитаризм/сильный центр + рыночные элементы
+	// низ-право (Y < 0, X > 0): авторитаризм/сильный центр + рыночные элементы
 	{
 		id: 'auth_cap',
 		xMin: 0,
@@ -167,10 +167,14 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 	const [scope, setScope] = useState<ScopeMode>('russia')
 	const [zonesMode, setZonesMode] = useState<ZonesMode>('partial')
 	const [showPartiesBanner, setShowPartiesBanner] = useState<boolean>(false)
-	const [showControls, setShowControls] = useState<boolean>(true)
+	const [showControls] = useState<boolean>(true)
 	const [hoveredPersona, setHoveredPersona] = useState<Persona | null>(null)
 
 	const [showPhotoDots, setShowPhotoDots] = useState<boolean>(false)
+	const [loadedAvatars, setLoadedAvatars] = useState<Record<string, boolean>>({})
+
+	const [scopeAnimKey, setScopeAnimKey] = useState(0)
+
 	const [brokenAvatarIds, setBrokenAvatarIds] = useState<
 		Record<string, boolean>
 	>({})
@@ -213,13 +217,55 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 		setEnabledCategories(prev => ({ ...prev, [cat]: !prev[cat] }))
 	}
 
-	// Ровно 20 персон на выбранный контур ("russia" или "world")
+	// ровно 20 персон на выбранный контур ("russia" или "world")
 	const visiblePersonas = useMemo(() => {
 		const inScope = PERSONAS.filter(p => p.scopes.includes(scope)).slice(0, 20)
 		return inScope.filter(p => p.categories.some(c => enabledCategories[c]))
 	}, [scope, enabledCategories])
 
-	// Перевод координат [-10..10] в SVG пространство [0..700]
+	// прогрев аватаров при включении фото-точек
+	useEffect(() => {
+		if (!showPhotoDots) return
+
+		visiblePersonas.forEach(person => {
+			if (
+				!person.avatar ||
+				brokenAvatarIds[person.id] ||
+				loadedAvatars[person.id]
+			) {
+				return
+			}
+
+			const img = new Image()
+			img.decoding = 'async'
+			img.src = person.avatar
+
+			const markLoaded = () => {
+				setLoadedAvatars(prev =>
+					prev[person.id] ? prev : { ...prev, [person.id]: true },
+				)
+			}
+
+			if (img.complete && img.naturalWidth > 0) {
+				markLoaded()
+				return
+			}
+
+			img.onload = markLoaded
+			img.onerror = () => {
+				setBrokenAvatarIds(prev => ({ ...prev, [person.id]: true }))
+			}
+		})
+	}, [showPhotoDots, visiblePersonas, brokenAvatarIds, loadedAvatars])
+
+	const isAnyAvatarLoading = useMemo(() => {
+		if (!showPhotoDots) return false
+		return visiblePersonas.some(
+			p => p.avatar && !brokenAvatarIds[p.id] && !loadedAvatars[p.id],
+		)
+	}, [showPhotoDots, visiblePersonas, brokenAvatarIds, loadedAvatars])
+
+	// перевод координат [-10..10] в svg пространство [0..700]
 	const SVG_SIZE = 700
 	const PAD = 38
 	const plotSpan = SVG_SIZE - PAD * 2
@@ -228,7 +274,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 	const toSvgX = (val: number) => center + (val / 10) * (plotSpan / 2)
 	const toSvgY = (val: number) => center - (val / 10) * (plotSpan / 2)
 
-	// Расчет позиции плашки прямо под точкой (с защитой от выхода за край графика)
+	// расчет позиции плашки прямо под точкой (с защитой от выхода за край графика)
 	const hoveredTooltipStyle = useMemo(() => {
 		if (!hoveredPersona) return null
 		const cx = toSvgX(hoveredPersona.x)
@@ -247,8 +293,19 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 
 	return (
 		<section className='mx-auto w-full max-w-7xl px-4 pt-2 pb-6 sm:px-6'>
+			<style>{`
+				@keyframes matrixDotFadeIn {
+					from { opacity: 0; }
+					to { opacity: 1; }
+				}
+				.matrix-dot-fade {
+					opacity: 0;
+					animation: matrixDotFadeIn 260ms ease-out forwards;
+				}
+			`}</style>
+
 			<div className='matrix-glass-panel rounded-2xl p-4 sm:p-7 border !border-[#CCA551]/40'>
-				{/* Заголовок блока */}
+				{/* заголовок блока */}
 				<div className='mb-5 flex flex-wrap items-center justify-between gap-3'>
 					<h1 className='text-xl sm:text-2xl font-bold tracking-wide text-[var(--text-main)]'>
 						{lang === 'ru'
@@ -257,10 +314,10 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 					</h1>
 				</div>
 
-				{/* Верхняя панель кнопок управления */}
+				{/* верхняя панель кнопок управления */}
 				{showControls && (
 					<div className='mb-6 grid grid-cols-1 gap-3 md:grid-cols-3'>
-						{/* Зоны идеологий: выкл -> част. -> полн. */}
+						{/* зоны идеологий: выкл -> част. -> полн. */}
 						<button
 							type='button'
 							onClick={cycleZonesMode}
@@ -287,7 +344,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 							</span>
 						</button>
 
-						{/* Показать партии */}
+						{/* показать партии */}
 						<button
 							type='button'
 							onClick={() => setShowPartiesBanner(v => !v)}
@@ -320,7 +377,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 							</span>
 						</button>
 
-						{/* Точки/Фото */}
+						{/* точки/фото */}
 						<button
 							type='button'
 							onClick={() => setShowPhotoDots(prev => !prev)}
@@ -355,7 +412,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 					</div>
 				)}
 
-				{/* Заглушка для партий */}
+				{/* заглушка для партий */}
 				{showPartiesBanner && (
 					<div className='mb-5 rounded-xl border border-amber-400/30 bg-amber-950/40 px-4 py-3 text-sm text-amber-100 flex items-center justify-between'>
 						<span>
@@ -373,10 +430,20 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 					</div>
 				)}
 
-				{/* Основная рабочая область: График слева + Переключатель Мир/Россия и Фильтры справа */}
+				{/* основная рабочая область: график слева + переключатель мир/россия и фильтры справа */}
 				<div className='grid grid-cols-1 gap-6 lg:grid-cols-12 items-start'>
-					{/* График */}
+					{/* график */}
 					<div className='relative lg:col-span-9 rounded-xl border border-white/15 bg-[#120708]/85 p-2 sm:p-3'>
+						{/* индикатор загрузки портретов в углу */}
+						{isAnyAvatarLoading && (
+							<div className='pointer-events-none absolute top-4 right-4 z-20 flex items-center gap-2 rounded-lg border border-white/15 bg-[#190809]/90 px-2.5 py-1.5 text-xs text-white/85 backdrop-blur-sm'>
+								<span className='h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/25 border-t-sky-300' />
+								<span>
+									{lang === 'ru' ? 'Загрузка фото...' : 'Loading photos...'}
+								</span>
+							</div>
+						)}
+
 						<div className='relative w-full'>
 							<svg
 								viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`}
@@ -420,51 +487,41 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 									</marker>
 								</defs>
 
-								{/* Режим "част.": 4 цветных квадранта со скругленными внешними углами */}
-								{zonesMode === 'partial' &&
-									(() => {
-										const half = plotSpan / 2
-										const r = 16
+								{/* режим "част.": 4 цветных квадранта */}
+								{zonesMode === 'partial' && (
+									<g opacity='0.24'>
+										<rect
+											x={PAD}
+											y={PAD}
+											width={plotSpan / 2}
+											height={plotSpan / 2}
+											fill='#38bdf8'
+										/>
+										<rect
+											x={center}
+											y={PAD}
+											width={plotSpan / 2}
+											height={plotSpan / 2}
+											fill='#22c55e'
+										/>
+										<rect
+											x={PAD}
+											y={center}
+											width={plotSpan / 2}
+											height={plotSpan / 2}
+											fill='#ef4444'
+										/>
+										<rect
+											x={center}
+											y={center}
+											width={plotSpan / 2}
+											height={plotSpan / 2}
+											fill='#eab308'
+										/>
+									</g>
+								)}
 
-										return (
-											<g opacity='0.24'>
-												{/* Верх-лево: Социал-демократия / Левый либерализм */}
-												<rect
-													x={PAD}
-													y={PAD}
-													width={plotSpan / 2}
-													height={plotSpan / 2}
-													fill='#38bdf8'
-												/>
-												{/* Верх-право: Либертарианство / Рыночная демократия */}
-												<rect
-													x={center}
-													y={PAD}
-													width={plotSpan / 2}
-													height={plotSpan / 2}
-													fill='#22c55e'
-												/>
-												{/* Низ-лево: Этатизм / Авторитарный социализм */}
-												<rect
-													x={PAD}
-													y={center}
-													width={plotSpan / 2}
-													height={plotSpan / 2}
-													fill='#ef4444'
-												/>
-												{/* Низ-право: Авторитарный капитализм / Консервативный порядок */}
-												<rect
-													x={center}
-													y={center}
-													width={plotSpan / 2}
-													height={plotSpan / 2}
-													fill='#eab308'
-												/>
-											</g>
-										)
-									})()}
-
-								{/* Режим "полн.": цветные зоны + адаптированные подзоны с подписями */}
+								{/* режим "полн.": цветные зоны + адаптированные подзоны с подписями */}
 								{zonesMode === 'full' && (
 									<g>
 										{FULL_SUBZONES.map(zone => {
@@ -516,7 +573,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 									</g>
 								)}
 
-								{/* Сетка шагом 2 (-10..10) */}
+								{/* сетка шагом 2 (-10..10) */}
 								{Array.from({ length: 11 }, (_, i) => -10 + i * 2).map(tick => {
 									const posX = toSvgX(tick)
 									const posY = toSvgY(tick)
@@ -542,7 +599,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 									)
 								})}
 
-								{/* Базовые подписи квадрантов в режиме "част." */}
+								{/* базовые подписи квадрантов в режиме "част." */}
 								{zonesMode === 'partial' && (
 									<g
 										fill='rgba(255,255,255,0.52)'
@@ -572,7 +629,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 									</g>
 								)}
 
-								{/* Жирные оси со стрелками через центр (0, 0) */}
+								{/* жирные оси со стрелками через центр (0, 0) */}
 								<line
 									x1={PAD - 8}
 									y1={center}
@@ -594,7 +651,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 									markerEnd='url(#axisArrow)'
 								/>
 
-								{/* Подписи осей: сверху, снизу, слева, справа */}
+								{/* подписи осей */}
 								<text
 									x={center}
 									y={22}
@@ -602,7 +659,6 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 									fill='#ffffff'
 									fontSize='13'
 									fontWeight='700'
-									//letterSpacing='0.08em'
 								>
 									{lang === 'ru'
 										? 'ПОЛИТИЧЕСКИЕ СВОБОДЫ'
@@ -616,7 +672,6 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 									fill='#ffffff'
 									fontSize='13'
 									fontWeight='700'
-									//letterSpacing='0.08em'
 								>
 									{lang === 'ru' ? 'АВТОРИТАРИЗМ' : 'AUTHORITARIANISM'}
 								</text>
@@ -629,7 +684,6 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 										fill='#ffffff'
 										fontSize='12'
 										fontWeight='700'
-										//letterSpacing='0.06em'
 									>
 										{lang === 'ru'
 											? 'ГОСУДАРСТВЕННОЕ РЕГУЛИРОВАНИЕ'
@@ -647,13 +701,12 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 										fill='#ffffff'
 										fontSize='12'
 										fontWeight='700'
-										//letterSpacing='0.06em'
 									>
 										{lang === 'ru' ? 'СВОБОДНЫЙ РЫНОК' : 'FREE MARKET'}
 									</text>
 								</g>
 
-								{/* Точки персон */}
+								{/* точки персон: без framer motion, координаты жестко на месте + легкий fade */}
 								{visiblePersonas.map((person, idx) => {
 									const cx = toSvgX(person.x)
 									const cy = toSvgY(person.y)
@@ -669,85 +722,125 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 										: isHovered
 											? 8.5
 											: 6.8
-									const canShowPhoto =
+									const hasAvatar =
 										showPhotoDots &&
 										Boolean(person.avatar) &&
 										!brokenAvatarIds[person.id]
+									const isAvatarLoaded = Boolean(loadedAvatars[person.id])
 
 									return (
 										<g
-											key={`${person.id}-${idx}`}
+											key={`${scope}-${person.id}`}
 											transform={`translate(${cx}, ${cy})`}
 											className='cursor-pointer'
 											onMouseEnter={() => setHoveredPersona(person)}
 											onMouseLeave={() => setHoveredPersona(null)}
 											onClick={() => onSelectPersona(person)}
 										>
-											<circle r={Math.max(14, radius + 4)} fill='transparent' />
+											<g
+												key={`${scopeAnimKey}-${person.id}`}
+												className='matrix-dot-fade'
+												style={{
+													animationDelay: `${Math.min(idx * 14, 180)}ms`,
+												}}
+											>
+												<circle
+													r={Math.max(14, radius + 4)}
+													fill='transparent'
+												/>
 
-											{canShowPhoto ? (
-												<g transform={`scale(${radius / 12})`}>
-													<circle
-														r={12}
-														fill='#18090a'
-														stroke={c1}
-														strokeWidth={isHovered ? 2.6 : 1.8}
-													/>
-													<image
-														href={person.avatar}
-														x={-12}
-														y={-12}
-														width={24}
-														height={24}
-														preserveAspectRatio='xMidYMid slice'
-														clipPath='url(#avatarCircleClip)'
-														onError={() =>
-															setBrokenAvatarIds(prev => ({
-																...prev,
-																[person.id]: true,
-															}))
-														}
-													/>
-													<circle
-														r={12}
-														fill='none'
-														stroke='#ffffff'
-														strokeOpacity={isHovered ? 0.95 : 0.55}
-														strokeWidth={isHovered ? 1.8 : 1}
-													/>
-												</g>
-											) : c2 ? (
-												<g>
+												{hasAvatar ? (
+													<g transform={`scale(${radius / 12})`}>
+														<circle
+															r={12}
+															fill='#18090a'
+															stroke={c1}
+															strokeWidth={isHovered ? 2.6 : 1.8}
+														/>
+														<image
+															href={person.avatar}
+															x={-12}
+															y={-12}
+															width={24}
+															height={24}
+															preserveAspectRatio='xMidYMid slice'
+															clipPath='url(#avatarCircleClip)'
+															opacity={isAvatarLoaded ? 1 : 0}
+															style={{ transition: 'opacity 200ms ease' }}
+															onLoad={() =>
+																setLoadedAvatars(prev => ({
+																	...prev,
+																	[person.id]: true,
+																}))
+															}
+															onError={() =>
+																setBrokenAvatarIds(prev => ({
+																	...prev,
+																	[person.id]: true,
+																}))
+															}
+														/>
+														{!isAvatarLoaded && (
+															<circle
+																r={8.2}
+																fill='none'
+																stroke='#ffffff'
+																strokeOpacity={0.85}
+																strokeWidth={1.8}
+																strokeDasharray='16 36'
+																strokeLinecap='round'
+															>
+																<animateTransform
+																	attributeName='transform'
+																	type='rotate'
+																	from='0 0 0'
+																	to='360 0 0'
+																	dur='0.85s'
+																	repeatCount='indefinite'
+																/>
+															</circle>
+														)}
+														<circle
+															r={12}
+															fill='none'
+															stroke='#ffffff'
+															strokeOpacity={isHovered ? 0.95 : 0.55}
+															strokeWidth={isHovered ? 1.8 : 1}
+														/>
+													</g>
+												) : c2 ? (
+													<g>
+														<circle
+															r={radius}
+															fill={c1}
+															clipPath='url(#leftHalfClip)'
+														/>
+														<circle
+															r={radius}
+															fill={c2}
+															clipPath='url(#rightHalfClip)'
+														/>
+														<circle
+															r={radius}
+															fill='none'
+															stroke='#ffffff'
+															strokeWidth={isHovered ? 2.2 : 1.5}
+														/>
+													</g>
+												) : (
 													<circle
 														r={radius}
 														fill={c1}
-														clipPath='url(#leftHalfClip)'
-													/>
-													<circle
-														r={radius}
-														fill={c2}
-														clipPath='url(#rightHalfClip)'
-													/>
-													<circle
-														r={radius}
-														fill='none'
 														stroke='#ffffff'
 														strokeWidth={isHovered ? 2.2 : 1.5}
 													/>
-												</g>
-											) : (
-												<circle
-													r={radius}
-													fill={c1}
-													stroke='#ffffff'
-													strokeWidth={isHovered ? 2.2 : 1.5}
-												/>
-											)}
+												)}
+											</g>
 										</g>
 									)
 								})}
 
-								{/* Точка пользователя из формы самооценки */}
+								{/* точка пользователя из формы самооценки */}
 								{userPoint && (
 									<g
 										transform={`translate(${toSvgX(userPoint.x)}, ${toSvgY(userPoint.y)})`}
@@ -775,7 +868,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 								)}
 							</svg>
 
-							{/* Плашка при наведении прямо под точкой */}
+							{/* плашка при наведении прямо под точкой */}
 							{hoveredPersona && hoveredTooltipStyle && (
 								<div
 									style={hoveredTooltipStyle}
@@ -802,7 +895,7 @@ export const MatrixSection: React.FC<MatrixSectionProps> = ({
 						</div>
 					</div>
 
-					{/* Правая колонка: МИР / РОССИЯ и Фильтры */}
+					{/* правая колонка: мир / россия и фильтры */}
 					<aside className='lg:col-span-3 flex flex-col gap-5'>
 						<div className='flex flex-col gap-2.5'>
 							<button
