@@ -20,8 +20,8 @@
 
 @font-face {
   font-family: 'Arial Narrow Custom';
-  src: url('/assets/fonts/arialnarrow_italic.woff2') format('woff2'),
-       url('/assets/fonts/arialnarrow_italic.ttf') format('truetype');
+  src: url('./assets/fonts/arialnarrow_italic.woff2') format('woff2'),
+       url('./assets/fonts/arialnarrow_italic.ttf') format('truetype');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
